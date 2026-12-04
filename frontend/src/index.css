@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Custom Leaflet SaaS styling (Light & Dark Modes) */
+.leaflet-container {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  z-index: 10;
+  background-color: #e2e8f0 !important;
+}
+
+.dark .leaflet-container {
+  background-color: #0b1120 !important;
+}
+
+/* High-legibility Dark Mode street tiles while preserving true marker & popup colors */
+.dark .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(180deg) brightness(96%) contrast(92%);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px !important;
+  box-shadow: 0 12px 32px -4px rgba(15, 23, 42, 0.16), 0 2px 6px -1px rgba(15, 23, 42, 0.08) !important;
+  border: 1px solid #e2e8f0 !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.dark .leaflet-popup-content-wrapper {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 16px 36px -4px rgba(2, 6, 23, 0.7) !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 296px !important;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none !important;
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0;
+}
+
+.dark .leaflet-popup-tip {
+  background-color: #0f172a !important;
+  border: 1px solid #334155;
+}
+
+.dark .leaflet-control-zoom a {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  background-color: #334155 !important;
+}
+
+.dark .leaflet-control-attribution {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  color: #94a3b8 !important;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.78;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.marker-critical-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background-color: rgba(239, 68, 68, 0.55);
+  animation: pulse-ring 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  z-index: -1;
+}
